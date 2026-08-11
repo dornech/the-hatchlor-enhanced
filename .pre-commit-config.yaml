@@ -20,25 +20,16 @@ repos:
         exclude: \{\{cookiecutter\.project_slug\}\}/\.cruft\.json
       - id: check-xml
       - id: check-yaml
-        args: [ '--unsafe' ]  # needed for !! tags in mkdocs.yml
+        args: [ "--unsafe" ]  # needed for !! tags in mkdocs.yml / properdocs.yml
         exclude: \{\{cookiecutter\.project_slug\}\}/\.pre-commit-config.yaml|\{\{cookiecutter.project_slug\}\}/\.github/workflows/.*\.yml
       - id: end-of-file-fixer
       - id: mixed-line-ending
-        args: [ '--fix=auto' ]  # replace 'auto' with 'lf' to enforce Linux/Mac line endings or 'crlf' for Windows
+        args: [ "--fix=auto" ]  # replace 'auto' with 'lf' to enforce Linux/Mac line endings or 'crlf' for Windows
       - id: detect-private-key
-
-  # gitlint - linter for git commit messages
-  - repo: https://github.com/jorisroovers/gitlint
-    rev: 'v0.19.1'
-    hooks:
-      - id: gitlint    # this is the regular commit-msg hook
-        stages: [commit-msg]
-      - id: gitlint-ci # hook for CI environments
-        stages: [manual]
 
   # commitizen - linter for git commit messages
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: 'v1.17.0'
+    rev: v4.17.0
     hooks:
       - id: commitizen
         stages: [commit-msg]
