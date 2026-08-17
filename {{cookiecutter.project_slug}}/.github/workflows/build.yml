@@ -41,6 +41,17 @@ jobs:
       - name: Lint and typecheck
         run: |
           hatch run lint:all
+      {% if cookiecutter.browser_required == 'use-chrome' -%}
+      - name: Install Chrome browser
+        uses: browser-actions/setup-chrome@v2
+        with:
+          install-dependencies: true
+          install-chromedriver: true
+      - name: Check Chrome (for analysis in case of an error)
+        run: |
+          google-chrome --version || true
+          which google-chrome || true
+      {% endif -%}
       - name: Run Tests with coverage analysis
         run: |
           hatch test --cover -m "not local"

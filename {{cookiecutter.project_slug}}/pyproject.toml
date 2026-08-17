@@ -373,7 +373,12 @@ testpaths = [
     "tests",
 ]
 markers = [
-    "local: tests that are not suitable for CI",
+    "integration: integration test cases",
+    "local: test cases not suitable for CI",
+    {% if cookiecutter.browser_required == 'use-chrome' -%}
+    "usechrome: test cases use/require Chrome browser",
+    "usebrowser: tests cases use/require browser",
+    {% endif -%}
 ]
 
 [tool.coverage.run]
