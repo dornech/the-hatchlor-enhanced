@@ -1,3 +1,4 @@
 # Contributors
 
-* [{{ cookiecutter.full_name }}](https://github.com/{{ cookiecutter.github_username }})
+* [dornech](https://github.com/dornech)
+* [maresb](https://github.com/maresb)

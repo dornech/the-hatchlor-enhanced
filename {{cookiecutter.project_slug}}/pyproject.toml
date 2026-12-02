@@ -47,7 +47,7 @@ dependencies = [  # ToDo: Modify according to your needs!
 dynamic = ["version"]
 
 [project.optional-dependencies]
-# n. a.
+vcs-version = ["hatchling", "hatch-vcs"]
 
 [project.scripts]
 # Use `fibonacci` as command-line script, comment or remove this section if not needed.
@@ -363,6 +363,13 @@ ignore_notebooks = true
 github_output = true
 github_warning_errors = ["DEP003"]
 
+[tool.deptry.package_module_name_map]
+# n. a.
+
+[tool.deptry.per_rule_ignores]
+# hatch-vcs is loaded through Hatchling's version source entry point.
+DEP002 = ["hatch-vcs"]
+
 [tool.cruft]
 skip = ["README.md", "CHANGELOG.MD", "src/", "tests/", "docs/", "notebooks/"]
 
@@ -448,9 +455,13 @@ upgrade-all = "hatch-pip-compile --upgrade"
 upgrade-pkg = "hatch-pip-compile --upgrade-package {args}"
 {%- endif %}
 
+[tool.hatch.envs.default.env-vars]
+MYPROJECT_HATCH_VCS_RUNTIME_VERSION = "1"
+
 # Hatch default test environment for "hatch test" (also used in GitHub Action)
 # do not define scripts [tool.hatch.envs.hatch-test.scripts] without taking over hatch standard scripts!!!
 [tool.hatch.envs.hatch-test]
+features = ["vcs-version"]
 dependencies = [
     "pip",
     "coverage-enable-subprocess==1.0",
@@ -464,6 +475,7 @@ dependencies = [
 
 # Hatch local testing environment with test-only dependencies (do not mix up with default hatch-test environment "hatch-test" !)
 [tool.hatch.envs.test]
+features = ["vcs-version"]
 dependencies = [
     # required test dependencies
     "pip",
