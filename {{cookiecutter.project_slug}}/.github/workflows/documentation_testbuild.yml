@@ -19,7 +19,7 @@ jobs:
   check-release-tag:
     runs-on: ubuntu-latest
     outputs:
-      is_release: ${{ steps.check.outputs.is_release }}
+      is_release: {% raw %}${{ steps.check.outputs.is_release }}{% endraw %}
     steps:
       - id: check
         shell: bash
