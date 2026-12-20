@@ -11,6 +11,6 @@ default_context:
     project_repo: "https://github.com/dornech/the-hatchlor-enhanced-demo"
     pypi_username: "{{ cookiecutter.github_username }}"
     tooling_environment: "commitizen"
-    commitmsg_linter: "commitizen"
+    commitmsg_linter: "toolchain_default"
     lock_file_support: true
     initial_commit: false
