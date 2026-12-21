@@ -18,6 +18,11 @@ References:
     - https://pip.pypa.io/en/stable/reference/pip_install
 """
 
+
+# ruff: noqa: RUF105
+
+
+
 import enum
 import logging
 import sys

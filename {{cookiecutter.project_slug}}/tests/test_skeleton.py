@@ -1,3 +1,6 @@
+# ruff: noqa: RUF105
+
+
 import pytest
 
 from {{ cookiecutter.pkg_name }}.skeleton import app, fib
