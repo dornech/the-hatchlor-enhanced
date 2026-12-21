@@ -18,7 +18,7 @@ def test_wheel_import_with_hatchling(tmp_path, monkeypatch):
 
     check_version = (
         "from importlib.metadata import version\n"
-        "from utils_mystuff import __version__\n"
-        "assert __version__ == version('utils-mystuff')"
+        "from {{ cookiecutter.pkg_name }} import __version__\n"
+        "assert __version__ == version('{{ cookiecutter.pkg_name }}')"
     )
     subprocess.run([sys.executable, "-c", check_version], cwd=tmp_path, check=True)  # ruff: ignore[subprocess-without-shell-equals-true]
