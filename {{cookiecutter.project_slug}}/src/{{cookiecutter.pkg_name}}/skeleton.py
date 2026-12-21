@@ -19,7 +19,7 @@ References:
 """
 
 
-# ruff: noqa: RUF105
+# ruff: noqa: RUF105, UP042
 
 
 
